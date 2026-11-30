@@ -93,13 +93,36 @@ All testing was conducted against an intentionally vulnerable training machine. 
 - Security remediation planning
 - Technical reporting
 
+
 ## Evidence and Documentation
 
-This project is based on practical lab exercises.
+The following screenshots document the results of my authorized Kali Linux and Metasploitable2 vulnerability assessment.
 
-Sanitized screenshots of Nmap results, validation output, and the lab environment may be added later.
+### 1. Network and Service Discovery
 
-**Security note:** No production targets, real customer data, credentials, or sensitive infrastructure information are included.
+Nmap identified open ports and running services on the intentionally vulnerable lab machine.
+
+![Nmap Port and Service Scan](Task2_Port_Service_Scan.jpg)
+
+### 2. FTP Backdoor Verification
+
+The Nmap verification identified the vsftpd 2.3.4 backdoor and confirmed command execution in the lab.
+
+![FTP Backdoor Verification](Task4_FTP_Backdoor_Verification.jpg)
+
+### 3. Samba Remote Code Execution
+
+The Metasploit test successfully opened a command shell. Running `id` confirmed root privileges (`uid=0`).
+
+![Samba Root Shell Verification](Finding2_Samba_EvidenceA_Shell_and_Root_Highlighted.png)
+
+### 4. UnrealIRCd Backdoor Detection
+
+Nmap reported a possible UnrealIRCd backdoor. However, the Metasploit check did not confirm exploitation, and no remote shell was obtained.
+
+![UnrealIRCd Backdoor Detection](Finding3_EvidenceA_Highlighted_Key_Information.png)
+
+**Security note:** All tests targeted an intentionally vulnerable machine in an authorized lab environment. No production systems or customer data were involved.
 
 ## Key Lessons Learned
 
